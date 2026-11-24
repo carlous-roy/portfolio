@@ -1,18 +1,26 @@
 // Skills grid: the full list per category and the six tiles shown on each card.
 
 export const SKILLS = {
-  Languages: ['Python', 'Java', 'C++', 'C#/.NET', 'JavaScript', 'SQL', 'VBT (IG-XL)', 'HTML/CSS'],
+  'Data & BI': [
+    'Power BI (DAX)',
+    'SQL Server',
+    'PostgreSQL',
+    'MySQL',
+    'pandas',
+    'NumPy',
+    'KPI & Trend Reporting',
+  ],
   'AI & ML': [
     'scikit-learn',
     'Gradient Boosting',
     'Calibration',
     'SHAP',
+    'Retrieval Evaluation',
     'sentence-transformers',
     'Embeddings',
     'pgvector',
     'BM25',
     'Hybrid Retrieval',
-    'Retrieval Evaluation',
     'TF-IDF',
     'Ollama',
     'Gemini API',
@@ -20,6 +28,7 @@ export const SKILLS = {
     'MediaPipe',
     'Tree-sitter',
   ],
+  Languages: ['Python', 'SQL', 'Java', 'C++', 'C#/.NET', 'JavaScript', 'VBT (IG-XL)', 'HTML/CSS'],
   'Backend & Distributed': [
     'Spring Boot',
     'FastAPI',
@@ -68,15 +77,6 @@ export const SKILLS = {
     'Firmata',
     'Serial Protocols',
   ],
-  'Data & BI': [
-    'Power BI (DAX)',
-    'SQL Server',
-    'PostgreSQL',
-    'MySQL',
-    'pandas',
-    'NumPy',
-    'KPI & Trend Reporting',
-  ],
 }
 
 // Exactly six tiles per category, laid out 3 x 2.
@@ -91,13 +91,13 @@ export const SKILLS = {
 // a PNG in the same folder for tools that set has no icon for. Each logo appears
 // on exactly one card. A tile falls back to its label if the image fails.
 export const SKILL_TILES = {
-  Languages: [
-    { icon: 'py', label: 'Python' },
-    { icon: 'java', label: 'Java' },
-    { icon: 'cpp', label: 'C++' },
-    { icon: 'cs', label: 'C#' },
-    { icon: 'js', label: 'JavaScript' },
-    { icon: 'html', label: 'HTML' },
+  'Data & BI': [
+    { file: 'sql', label: 'SQL' },
+    { file: 'powerbi', label: 'Power BI' },
+    { file: 'pandas', label: 'pandas' },
+    { file: 'numpy', label: 'NumPy' },
+    { icon: 'postgres', label: 'Postgres' },
+    { icon: 'mysql', label: 'MySQL' },
   ],
   'AI & ML': [
     { icon: 'sklearn', label: 'scikit-learn' },
@@ -106,6 +106,14 @@ export const SKILL_TILES = {
     { file: 'ollama', label: 'Ollama' },
     { file: 'gemini', label: 'Gemini API' },
     { label: 'Tree-sitter' },
+  ],
+  Languages: [
+    { icon: 'py', label: 'Python' },
+    { icon: 'java', label: 'Java' },
+    { icon: 'cpp', label: 'C++' },
+    { icon: 'cs', label: 'C#' },
+    { icon: 'js', label: 'JavaScript' },
+    { icon: 'html', label: 'HTML' },
   ],
   'Backend & Distributed': [
     { icon: 'spring', label: 'Spring' },
@@ -130,13 +138,5 @@ export const SKILL_TILES = {
     { file: 'windbg', label: 'WinDbg' },
     { file: 'pytest', label: 'pytest' },
     { file: 'junit', label: 'JUnit' },
-  ],
-  'Data & BI': [
-    { icon: 'postgres', label: 'Postgres' },
-    { icon: 'mysql', label: 'MySQL' },
-    { file: 'powerbi', label: 'Power BI' },
-    { file: 'pandas', label: 'pandas' },
-    { file: 'numpy', label: 'NumPy' },
-    { file: 'sql', label: 'SQL' },
   ],
 }

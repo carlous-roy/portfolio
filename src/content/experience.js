@@ -15,10 +15,10 @@ export const EXP_ROLES = [
     tone: 'tx',
     dot: 0.3,
     bullets: [
+      'Ran the Power BI defect dashboards in client-facing calls, showing mean time to resolution and defect clusters by platform, module and instrument, to set code-review and staffing priorities with the client manager',
+      'Wrote command-line Python around cdb.exe and dotTrace that pulls call stacks out of Windows dump files and compares profiler reports across nightly IG-XL builds, flagging memory and execution-time regressions',
       "Sole escalation point for production-stopping driver issues raised by Teradyne's end customers on UltraFLEX and UltraFLEXplus testers, where a driver defect stops a fab's production line",
       'Triaged the defect backlog across modules ported in the IG-XL .NET migration from C++ to C#/.NET, and profiled memory and runtime of the ported paths against the original build before deployment. Zero production stoppers on the releases I managed',
-      'Wrote command-line Python around cdb.exe and dotTrace that pulls call stacks out of Windows dump files and compares profiler reports across nightly IG-XL builds, flagging memory and execution-time regressions',
-      'Ran the Power BI defect dashboards in client-facing calls, showing mean time to resolution and defect clusters by platform, module and instrument, to set code-review and staffing priorities with the client manager',
     ],
   },
   {
@@ -39,8 +39,8 @@ export const EXP_ROLES = [
     tone: 'mu',
     dot: 0.1,
     bullets: [
-      "Triaged and reproduced about 50 defects reported by Teradyne's end customers on the DC30 and UVI80, writing VBT in IG-XL to recreate the failing voltage and relay sequences, and handed the logs to senior engineers",
       "Built the team's first Power BI dashboard on a SQL Server mirror of Jira, tracking defect velocity and backlog age",
+      "Triaged and reproduced about 50 defects reported by Teradyne's end customers on the DC30 and UVI80, writing VBT in IG-XL to recreate the failing voltage and relay sequences, and handed the logs to senior engineers",
     ],
   },
 ]
