@@ -15,10 +15,10 @@ export const EXP_ROLES = [
     tone: 'tx',
     dot: 0.3,
     bullets: [
-      'Ran the Power BI defect dashboards in client-facing calls, showing mean time to resolution and defect clusters by platform, module and instrument, to set code-review and staffing priorities with the client manager',
-      'Wrote command-line Python around cdb.exe and dotTrace that pulls call stacks out of Windows dump files and compares profiler reports across nightly IG-XL builds, flagging memory and execution-time regressions',
+      'Ran the Power BI defect dashboards in client reviews, showing mean time to resolution and defect clusters by platform, module and instrument, to set code-review and staffing priorities with the client manager',
+      'Wrote command-line Python that compares dotTrace profiler reports across nightly IG-XL builds to flag memory and execution-time regressions, and pulls call stacks out of Windows dump files with cdb.exe',
+      'Triaged the defect backlog across the modules ported in the IG-XL .NET migration from C++ to C#/.NET, and profiled memory and runtime of the ported paths against the original build before release. Zero production stoppers on the releases I managed',
       "Sole escalation point for production-stopping driver issues raised by Teradyne's end customers on UltraFLEX and UltraFLEXplus testers, where a driver defect stops a fab's production line",
-      'Triaged the defect backlog across modules ported in the IG-XL .NET migration from C++ to C#/.NET, and profiled memory and runtime of the ported paths against the original build before deployment. Zero production stoppers on the releases I managed',
     ],
   },
   {
@@ -27,10 +27,9 @@ export const EXP_ROLES = [
     tone: 'su',
     dot: 0.15,
     bullets: [
-      'Resolved about 100 defects end to end in the analog instrument driver codebase, a C++ core with a C#/.NET layer over a COM boundary, tracing failures through automated acceptance-test logs and captured measurement data',
-      'Ported the C#/.NET tooling layer around the analog drivers off legacy C++ utilities, keeping the driver core in C++',
-      'Added IG-XL language nodes for analog instruments, extending automated test coverage to hardware that had needed manual configuration',
+      'Resolved about 100 defects end to end in the analog instrument drivers, a C++ core with a C#/.NET layer over a COM boundary, tracing failures through automated acceptance-test logs and captured measurement data',
       'Wrote and repaired the unit and acceptance suites behind the drivers, and managed branches and merges in VersionVault (ClearCase) across the Analog, Core and Digital codebases on an Agile team spread across the US, Europe and Asia-Pacific',
+      'Added IG-XL language nodes for analog instruments, extending automated test coverage to hardware that had needed manual configuration, and ported the C#/.NET tooling layer around the drivers off legacy C++ utilities',
     ],
   },
   {

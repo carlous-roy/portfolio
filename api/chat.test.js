@@ -198,7 +198,7 @@ describe('handler: rate limiting', () => {
 
 describe('handler: upstream call', () => {
   it('sends the server-built system instruction and the turns as contents', async () => {
-    const fetch = vi.fn(async () => upstreamResponse(200, completion('Roy built four projects.')))
+    const fetch = vi.fn(async () => upstreamResponse(200, completion('Roy built five projects.')))
     const h = createHandler({ fetch, env: { GEMINI_API_KEY: 'key-one' }, log: silentLog() })
     const res = makeRes()
     const body = {
@@ -210,7 +210,7 @@ describe('handler: upstream call', () => {
     }
     await h(makeReq({ body }), res)
     expect(res.statusCode).toBe(200)
-    expect(res.payload).toEqual({ reply: 'Roy built four projects.', source: 'model' })
+    expect(res.payload).toEqual({ reply: 'Roy built five projects.', source: 'model' })
 
     const [url, init] = fetch.mock.calls[0]
     expect(url).toContain('generativelanguage.googleapis.com')

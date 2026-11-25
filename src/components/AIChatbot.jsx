@@ -37,7 +37,11 @@ const FOLLOWUPS = {
     'What technologies did he use at work?',
     'How long did he work there?',
   ],
-  projects: ['How does DiffLens work?', 'What is CodeAtlas?', 'Where can I see his code?'],
+  projects: [
+    'What did TractResponse find?',
+    'How does DiffLens work?',
+    'Where can I see his code?',
+  ],
   skills: [
     'What languages does Roy know?',
     'What frameworks does he use?',
@@ -56,7 +60,8 @@ const FOLLOWUPS = {
 function getFollowups(reply) {
   const l = reply.toLowerCase()
   if (/hcl|teradyne|work|experience|role|senior/.test(l)) return FOLLOWUPS.experience
-  if (/taskforge|difflens|gesture|codeatlas|project|built|github/.test(l)) return FOLLOWUPS.projects
+  if (/tractresponse|taskforge|difflens|gesture|codeatlas|project|built|github/.test(l))
+    return FOLLOWUPS.projects
   if (/java|python|c\+\+|react|skill|stack/.test(l)) return FOLLOWUPS.skills
   if (/hobby|interest|cricket|photo|music|movie|sport/.test(l)) return FOLLOWUPS.hobbies
   if (/wright|degree|master|sathyabama|educat/.test(l)) return FOLLOWUPS.education

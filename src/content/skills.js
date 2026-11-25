@@ -5,6 +5,7 @@ export const SKILLS = {
     'Power BI (DAX)',
     'SQL Server',
     'PostgreSQL',
+    'DuckDB',
     'MySQL',
     'pandas',
     'NumPy',

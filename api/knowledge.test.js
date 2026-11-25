@@ -21,8 +21,17 @@ describe('getCtx', () => {
   it('matches each block on a representative question', () => {
     expect(getCtx('Where did he go to university?')).toContain(CTX.education)
     expect(getCtx('Tell me about CodeAtlas')).toContain(CTX.projects)
+    expect(getCtx('What is TractResponse?')).toContain(CTX.projects)
+    expect(getCtx('What happened with the Low Response Score?')).toContain(CTX.projects)
+    expect(getCtx('Has he used census data?')).toContain(CTX.projects)
+    expect(getCtx('How many tracts did he score?')).toContain(CTX.projects)
+    expect(getCtx('Does he know DuckDB?')).toContain(CTX.skills)
     expect(getCtx('Does he do photography?')).toContain(CTX.hobbies)
     expect(getCtx('How do I reach him?')).toContain(CTX.contact)
+  })
+
+  it('does not read "tract" inside a longer word', () => {
+    expect(getCtx('Was he a contractor?')).toBe('')
   })
 })
 
@@ -36,5 +45,15 @@ describe('buildSystemInstruction', () => {
 
   it('never describes the site with the phrase "prompt injection"', () => {
     expect(SYSTEM_PROMPT.toLowerCase()).not.toContain('prompt injection')
+  })
+
+  it('lists five projects and states the TractResponse result as it is', () => {
+    expect(SYSTEM_PROMPT).toContain('Five public projects')
+    for (const text of [SYSTEM_PROMPT, CTX.projects]) {
+      expect(text).toContain('TractResponse')
+      expect(text).toMatch(/did not clearly beat (the published score|it)/)
+      expect(text).toContain('no connection to the Census Bureau')
+    }
+    expect(SYSTEM_PROMPT).toContain("Do not say that it beat or outperformed the Bureau's score")
   })
 })

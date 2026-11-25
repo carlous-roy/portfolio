@@ -21,12 +21,12 @@ describe('buildRequestMessages', () => {
   })
 
   it('replays completed exchanges as alternating user/model turns', () => {
-    const history = [u('Hi'), a('Hello.'), u('Projects?'), a('Four of them.')]
+    const history = [u('Hi'), a('Hello.'), u('Projects?'), a('Five of them.')]
     expect(buildRequestMessages(history, 'Tell me more')).toEqual([
       { role: 'user', text: 'Hi' },
       { role: 'model', text: 'Hello.' },
       { role: 'user', text: 'Projects?' },
-      { role: 'model', text: 'Four of them.' },
+      { role: 'model', text: 'Five of them.' },
       { role: 'user', text: 'Tell me more' },
     ])
   })

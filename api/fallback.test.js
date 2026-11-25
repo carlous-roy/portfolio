@@ -13,8 +13,8 @@ const SUGGESTED = [
   ["What was Roy's role?", 'work'],
   ['What technologies did he use at work?', 'skills'],
   ['How long did he work there?', 'work'],
+  ['What did TractResponse find?', 'tractresponse'],
   ['How does DiffLens work?', 'difflens'],
-  ['What is CodeAtlas?', 'codeatlas'],
   ['Where can I see his code?', 'projects'],
   ['What languages does Roy know?', 'skills'],
   ['What frameworks does he use?', 'skills'],
@@ -44,6 +44,11 @@ describe('pickTopic', () => {
     expect(pickTopic('Tell me about TaskForge')).toBe('taskforge')
     expect(pickTopic('how does the gesture project avoid flicker')).toBe('gesturecontrol')
     expect(pickTopic('Is DiffLens based on an existing tool?')).toBe('difflens')
+    expect(pickTopic('What is CodeAtlas?')).toBe('codeatlas')
+    expect(pickTopic('Tell me about TractResponse')).toBe('tractresponse')
+    expect(pickTopic('What did the census audit find?')).toBe('tractresponse')
+    expect(pickTopic('What is the Low Response Score project?')).toBe('tractresponse')
+    expect(pickTopic('How many tracts were scored?')).toBe('tractresponse')
   })
 
   it('keeps personal and compensation questions for Roy himself', () => {
@@ -91,5 +96,24 @@ describe('fallbackReply', () => {
     expect(ANSWERS.contact).toContain(CONTACT_EMAIL)
     expect(ANSWERS.contact).toContain(CONTACT_PHONE)
     for (const text of Object.values(ANSWERS)) expect(text).not.toMatch(/Dayton|based in/)
+  })
+
+  it('counts five projects and names each of them', () => {
+    expect(ANSWERS.greeting).toContain('five projects')
+    expect(ANSWERS.about).toContain('five public projects')
+    expect(ANSWERS.projects).toContain('five public projects')
+    for (const name of ['TractResponse', 'DiffLens', 'CodeAtlas', 'TaskForge', 'GestureControl']) {
+      expect(ANSWERS.projects, name).toContain(name)
+      expect(ANSWERS.default, name).toContain(name)
+    }
+  })
+
+  it('states the TractResponse result as it is and that the work is independent', () => {
+    expect(ANSWERS.tractresponse).toContain('did not clearly beat the published score')
+    expect(ANSWERS.tractresponse).toContain('no connection to the Census Bureau')
+    expect(ANSWERS.projects).toContain('did not clearly beat the published score')
+    for (const text of [ANSWERS.tractresponse, ANSWERS.projects]) {
+      expect(text).not.toMatch(/\b(beats|outperform\w*|better than the (published|bureau))\b/i)
+    }
   })
 })

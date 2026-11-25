@@ -8,12 +8,14 @@ const BADGE = {
   Live: 'badge-ok',
   Demo: 'badge-ok',
   'Case Study': 'badge-warn',
+  Results: 'badge-warn',
 }
 
 const LINK_LABEL = {
   Live: 'Open the site',
   Demo: 'Open the browser demo',
   'Case Study': 'Read the case study',
+  Results: 'Read the results',
 }
 
 export default function Projects({ role, setRole }) {
