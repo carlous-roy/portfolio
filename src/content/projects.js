@@ -31,7 +31,7 @@ export const PROJECTS = [
     bullets: [
       "An independent audit of the Census Bureau's Low Response Score against 2020 Census return rates on 53,415 tracts. Gradient boosting trained only on pre-2020 data had the lowest error (RMSE 5.05 percentage points, against 5.27 for the published score and 5.54 for the 2010 rate carried forward) but did not clearly beat the published score",
       'The 95% state-bootstrap interval for the difference is -0.78 to +0.14, and the gain disappears with New York left out. Random-fold cross-validation on 2010 data gave RMSE 4.12 and state-grouped folds 4.51; the real 2020 error was 5.05',
-      'Six public Census Bureau files (451 MB) checked against a SHA-256 manifest and joined in DuckDB SQL, with data-contract checks and a count of what each join keeps; 71,427 training tracts. The documents are rendered from the results files, with a check in CI. 147 tests, 99% coverage. No connection to the Census Bureau',
+      'Six public Census Bureau files (451 MB) checked against a SHA-256 manifest and combined in DuckDB SQL, with data-contract checks and a count of what each join keeps; 71,427 training tracts. The documents are rendered from the results files, with a check in CI. 158 tests, 99% coverage. No connection to the Census Bureau',
     ],
     github: 'https://github.com/carlous-roy/TractResponse',
     status: 'Results',
