@@ -57,6 +57,21 @@ describe('pickTopic', () => {
     expect(pickTopic('Is he married?')).toBe('personal')
   })
 
+  it('sends questions about the current job to the work answer', () => {
+    expect(pickTopic('What does Roy do at the Maryland Department of Planning?')).toBe('work')
+    expect(pickTopic('Where is he currently employed?')).toBe('work')
+    expect(ANSWERS.work).toMatch(/^Since December 2026 Roy has been a Data Analyst \(Planner II\)/)
+  })
+
+  it('names the current role and does not say he is looking for one', () => {
+    for (const topic of ['about', 'work', 'availability']) {
+      expect(ANSWERS[topic], topic).toContain('Maryland Department of Planning')
+    }
+    for (const [topic, text] of Object.entries(ANSWERS)) {
+      expect(text, topic).not.toMatch(/looking for|open to relocation|available now/i)
+    }
+  })
+
   it('answers availability and greeting questions in kind', () => {
     expect(pickTopic('Is Roy open to relocation?')).toBe('availability')
     expect(pickTopic('What job is he looking for?')).toBe('availability')

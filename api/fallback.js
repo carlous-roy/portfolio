@@ -20,11 +20,11 @@ export const ANSWERS = {
     "You're welcome. Ask me anything else about Roy's work, his projects or how to reach him.",
 
   greeting:
-    "Hi. Ask me about Roy's work at HCLTech, the five projects he has built, his skills and education, or how to reach him.",
+    "Hi. Ask me about Roy's work at the Maryland Department of Planning and at HCLTech, the five projects he has built, his skills and education, or how to reach him.",
 
-  about: `Roy Carlous Christudass is a software engineer who works on data analysis, machine learning and the systems around them. He spent January 2022 to August 2024 at HCLTech, contracted to Teradyne, where he built Power BI defect dashboards on a SQL Server mirror of Jira and Python tooling that caught regressions between nightly builds, and wrote and debugged the C++ and C#/.NET drivers that run inside semiconductor test equipment. He then finished a master's in computer science at Wright State University in August 2026 and built five public projects around data analysis, machine learning, retrieval evaluation and distributed systems. He is in the US, open to relocation anywhere in the country, and looking for a full-time role in data analysis, data science or software engineering. The shape he keeps coming back to: data coming in, a model or some logic over it, a measurement of how well that works, and an API and a front end someone uses.`,
+  about: `Roy Carlous Christudass is a software engineer who works on data analysis, machine learning and the systems around them. He spent January 2022 to August 2024 at HCLTech, contracted to Teradyne, where he built Power BI defect dashboards on a SQL Server mirror of Jira and Python tooling that caught regressions between nightly builds, and wrote and debugged the C++ and C#/.NET drivers that run inside semiconductor test equipment. He then finished a master's in computer science at Wright State University in August 2026 and built five public projects around data analysis, machine learning, retrieval evaluation and distributed systems. Since December 2026 he has been a Data Analyst (Planner II) at the Maryland Department of Planning, in the State Data & Analysis Center. The shape he keeps coming back to: data coming in, a model or some logic over it, a measurement of how well that works, and an API and a front end someone uses.`,
 
-  work: `Roy spent January 2022 to August 2024 at HCLTech, contracted to Teradyne in Chennai. He built the team's Power BI defect dashboards on a SQL Server mirror of Jira and wrote Python tooling around cdb.exe and dotTrace to catch memory and runtime regressions between nightly builds. The codebase was the C++ and C#/.NET drivers for analog instruments in Teradyne's IG-XL platform, where a driver defect can stop a customer's production line. He started as a Graduate Engineer Trainee reproducing customer-reported defects on the DC30 and UVI80 instruments, resolved about a hundred defects end to end as a Software Engineer from August 2022, and as a Senior Software Engineer from January 2024 (two promotions in two years) was the single escalation point for production-stopping issues during the IG-XL .NET migration, with zero production stoppers on the releases he managed.`,
+  work: `Since December 2026 Roy has been a Data Analyst (Planner II) at the Maryland Department of Planning, in the State Data & Analysis Center, working on Maryland's Census and population data. Before that he spent January 2022 to August 2024 at HCLTech, contracted to Teradyne in Chennai. He built the team's Power BI defect dashboards on a SQL Server mirror of Jira and wrote Python tooling around cdb.exe and dotTrace to catch memory and runtime regressions between nightly builds. The codebase was the C++ and C#/.NET drivers for analog instruments in Teradyne's IG-XL platform, where a driver defect can stop a customer's production line. He started as a Graduate Engineer Trainee reproducing customer-reported defects on the DC30 and UVI80 instruments, resolved about a hundred defects end to end as a Software Engineer from August 2022, and as a Senior Software Engineer from January 2024 (two promotions in two years) was the single escalation point for production-stopping issues during the IG-XL .NET migration, with zero production stoppers on the releases he managed.`,
 
   education: `Roy has an MS in Computer Science from Wright State University in Fairborn, Ohio, completed in August 2026, with coursework in Foundations of AI, Information Retrieval, Algorithm Design and Analysis, Distributed Computing, Advanced Computer Networks, and Reverse Engineering and Program Analysis. Before that he did a BE in Electronics and Communication Engineering at Sathyabama Institute of Science and Technology in Chennai, 2018 to 2022.`,
 
@@ -46,11 +46,11 @@ export const ANSWERS = {
 
   hobbies: `Outside work: photography on a Sony A7 V (the photos on this site are his), cricket, football, Formula 1, UFC, cinema (Nolan, Villeneuve, Tamil cinema) and music (A. R. Rahman, The Weeknd, Linkin Park, Hans Zimmer).`,
 
-  availability: `Roy finished his master's in August 2026 and is available now for a full-time role in data analysis, data science or software engineering. He is in the US and open to relocation anywhere in the country. Email ${CONTACT_EMAIL} or call ${CONTACT_PHONE} to talk about a role; timing, compensation and work authorization are best discussed with him directly.`,
+  availability: `Since December 2026 Roy has been a Data Analyst (Planner II) at the Maryland Department of Planning, in the State Data & Analysis Center. For anything about other roles or timing, email ${CONTACT_EMAIL} or call ${CONTACT_PHONE}; compensation and work authorization are best discussed with him directly.`,
 
-  contact: `${CONTACT_LINE} He is in the US and open to relocation anywhere in the country.`,
+  contact: `${CONTACT_LINE} He is in the US.`,
 
-  default: `I can tell you about Roy's work at HCLTech, his five projects (TractResponse, DiffLens, CodeAtlas, TaskForge and GestureControl), his skills and education, and how to reach him. For anything else, ${CONTACT_EMAIL} reaches him directly.`,
+  default: `I can tell you about Roy's work at the Maryland Department of Planning and at HCLTech, his five projects (TractResponse, DiffLens, CodeAtlas, TaskForge and GestureControl), his skills and education, and how to reach him. For anything else, ${CONTACT_EMAIL} reaches him directly.`,
 }
 
 // Topic patterns, in priority order. Each is scored by its number of matches
@@ -86,7 +86,7 @@ const RULES = [
   ],
   [
     'work',
-    /\b(hcl|hcltech|teradyne|experience|career|jobs?|employ\w*|employer|roles?|escalations?|drivers?|semiconductor|instruments?|worked|work (there|at|for|history|experience)|responsibilit\w*|ig-?xl|ultraflex\w*|chennai|how long)\b/g,
+    /\b(hcl|hcltech|teradyne|maryland|department of planning|state data|current(ly)? (job|role|position|employer)|experience|career|jobs?|employ\w*|employer|roles?|escalations?|drivers?|semiconductor|instruments?|worked|work (there|at|for|history|experience)|responsibilit\w*|ig-?xl|ultraflex\w*|chennai|how long)\b/g,
   ],
   [
     'education',

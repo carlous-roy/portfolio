@@ -30,6 +30,11 @@ describe('getCtx', () => {
     expect(getCtx('How do I reach him?')).toContain(CTX.contact)
   })
 
+  it('gives the work block to questions about the current job', () => {
+    expect(getCtx('What does he do at the Maryland Department of Planning?')).toContain(CTX.work)
+    expect(getCtx('What is his current role?')).toContain(CTX.work)
+  })
+
   it('does not read "tract" inside a longer word', () => {
     expect(getCtx('Was he a contractor?')).toBe('')
   })
@@ -41,6 +46,18 @@ describe('buildSystemInstruction', () => {
     expect(s.startsWith(SYSTEM_PROMPT)).toBe(true)
     expect(s).toContain(CTX.projects)
     expect(s.endsWith(FORMAT_RULES)).toBe(true)
+  })
+
+  it('names the current role, keeps it apart from TractResponse and does not say he is looking', () => {
+    for (const text of [SYSTEM_PROMPT, CTX.work]) {
+      expect(text).toContain('Maryland Department of Planning')
+      expect(text).toContain('Data Analyst (Planner II)')
+      expect(text).toMatch(/no finished work/)
+    }
+    expect(SYSTEM_PROMPT).toContain('TractResponse was built before he joined')
+    for (const text of [SYSTEM_PROMPT, ...Object.values(CTX)]) {
+      expect(text).not.toMatch(/looking for a|open to relocation|available now/i)
+    }
   })
 
   it('never describes the site with the phrase "prompt injection"', () => {
